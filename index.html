@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behind the Badge</title>
+    <meta name="description" content="Behind the Badge is an investigative platform focused on policing, accountability, field reporting, and data-driven storytelling in South Los Angeles.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <aside class="sidebar">
+            <div class="sidebar-brand" aria-hidden="true">
+                <span class="sidebar-badge">BB</span>
+            </div>
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="#home"><span class="nav-icon">⌂</span><span>Home</span></a>
+                <a href="#cases"><span class="nav-icon">▤</span><span>Investigations</span></a>
+                <a href="#map-section"><span class="nav-icon">⌖</span><span>Data & Maps</span></a>
+                <a href="#about"><span class="nav-icon">◌</span><span>About</span></a>
+                <a href="#donate"><span class="nav-icon">♥</span><span>Donate</span></a>
+            </nav>
+        </aside>
+
+        <main class="main">
+            <header id="home" class="hero card">
+                <div>
+                    <p class="eyebrow">Independent Reporting Platform</p>
+                    <h2>Behind the Badge</h2>
+                    <p class="lead">
+                        Joshua Williams, former LAPD officer, breaks down crime patterns, police response,
+                        legal context, and the civic reality behind headlines in South Los Angeles.
+                    </p>
+                </div>
+                <div class="hero-meta">
+                    <span>Investigations</span>
+                    <span>South LA</span>
+                    <span>2023-2026</span>
+                </div>
+            </header>
+
+            <section id="cases" class="card">
+                <div class="section-head">
+                    <p class="eyebrow">Investigations Desk</p>
+                    <h2>Featured investigations</h2>
+                </div>
+                <div class="story-grid">
+                    <article class="story">
+                        <p class="story-tag">Officer Perspectives</p>
+                        <h3>Voices of reform: officer perspectives</h3>
+                        <p>Current and former LAPD officers discuss the need for change from inside the department.</p>
+                    </article>
+                    <article class="story">
+                        <p class="story-tag">Misconduct backlog</p>
+                        <h3>Justice delayed: the misconduct queue</h3>
+                        <p>How delayed reviews and unresolved complaints weaken accountability and public trust.</p>
+                    </article>
+                    <article class="story">
+                        <p class="story-tag">Transparency</p>
+                        <h3>Building trust through transparency</h3>
+                        <p>Body-camera evidence, public records, and community reporting in one editorial frame.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-head">
+                    <p class="eyebrow">Visual Archive</p>
+                    <h2>Field gallery</h2>
+                </div>
+                <div class="gallery-grid">
+                    <button class="gallery-card" type="button" data-full="https://commons.wikimedia.org/wiki/Special:Redirect/file/LAPD_Police_Car.jpg" data-title="LAPD patrol presence">
+                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/LAPD_Police_Car.jpg" alt="LAPD police car">
+                        <span class="gallery-tag">Patrol</span>
+                        <h3>LAPD patrol presence</h3>
+                        <p>Los Angeles patrol imagery tied to visibility, response, and oversight.</p>
+                    </button>
+                    <button class="gallery-card" type="button" data-full="https://commons.wikimedia.org/wiki/Special:Redirect/file/Protest_against_police_brutality.jpg" data-title="Protest against police brutality">
+                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Protest_against_police_brutality.jpg" alt="Protest against police brutality">
+                        <span class="gallery-tag">Protest</span>
+                        <h3>Protest against police brutality</h3>
+                        <p>Street action calling attention to violence, reform, and community grief.</p>
+                    </button>
+                    <button class="gallery-card" type="button" data-full="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_Protest_%2828127282591%29.jpg" data-title="Black Lives Matter protest">
+                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_Protest_%2828127282591%29.jpg" alt="Black Lives Matter protest crowd">
+                        <span class="gallery-tag">Crowd</span>
+                        <h3>Black Lives Matter protest</h3>
+                        <p>Mass turnout and signs demanding accountability and public transparency.</p>
+                    </button>
+                    <button class="gallery-card" type="button" data-full="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_Protest_%2828127273761%29.jpg" data-title="Justice protest scene">
+                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_Protest_%2828127273761%29.jpg" alt="Justice protest scene">
+                        <span class="gallery-tag">Justice</span>
+                        <h3>Justice protest scene</h3>
+                        <p>Protest imagery showing how communities frame demands for change in public spaces.</p>
+                    </button>
+                    <button class="gallery-card" type="button" data-full="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_protest_%2850368495938%29.jpg" data-title="Black Lives Matter rally">
+                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_protest_%2850368495938%29.jpg" alt="Black Lives Matter rally">
+                        <span class="gallery-tag">Movement</span>
+                        <h3>Black Lives Matter rally</h3>
+                        <p>Organized public demonstration focused on force, accountability, and structural reform.</p>
+                    </button>
+                    <button class="gallery-card" type="button" data-full="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_Protest_%2828204802165%29.jpg" data-title="Baltimore protest crowd">
+                        <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Black_Lives_Matter_Protest_%2828204802165%29.jpg" alt="Baltimore Black Lives Matter protest crowd">
+                        <span class="gallery-tag">Crowd Line</span>
+                        <h3>Baltimore protest crowd</h3>
+                        <p>Another public demonstration image to fill the gallery rhythm and keep the layout balanced.</p>
+                    </button>
+                </div>
+            </section>
+
+            <section id="map-section" class="card map-card">
+                <div class="section-head">
+                    <p class="eyebrow">Data Layer</p>
+                    <h2>South LA Crime & Police Data</h2>
+                </div>
+                <div class="map-layout">
+                    <div id="map" aria-label="Interactive map of Los Angeles focused on South Los Angeles"></div>
+                    <div class="panel">
+                        <h3>Los Angeles focus</h3>
+                        <ul class="detail-list">
+                            <li>Complaint hotspots around South Central and the 77th Street corridor.</li>
+                            <li>Variance between call volume, patrol visibility, and recorded stops.</li>
+                            <li>Community reporting repeatedly flags late-evening encounters and force complaints.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="videos" class="card">
+                <div class="section-head">
+                    <p class="eyebrow">Broadcast Desk</p>
+                    <h2>Video reports</h2>
+                </div>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <div class="video-frame">
+                            <iframe src="https://www.youtube.com/embed/MT7SoyUN4II" title="Los Angeles deputy gangs investigation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <h3>Deputy gangs allegedly plague sheriff's department</h3>
+                        <p>NBC report on internal culture, violence allegations, and oversight failures in Los Angeles.</p>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-frame">
+                            <iframe src="https://www.youtube.com/embed/uiAEPrA4LbQ" title="Did LAPD use excessive force" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <h3>Did LAPD use excessive force?</h3>
+                        <p>Los Angeles-focused report examining protest footage and questions around police response.</p>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-frame">
+                            <iframe src="https://www.youtube.com/embed/taNwWilMVLg" title="Policing the Police documentary" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+                        <h3>Policing the Police</h3>
+                        <p>Broader documentary context on police reform, scrutiny, and public trust.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="about" class="card">
+                <div class="section-head">
+                    <p class="eyebrow">About</p>
+                    <h2>Joshua Williams</h2>
+                </div>
+                <div class="two-col">
+                    <div class="panel">
+                        <p>Former LAPD officer with experience serving in South Los Angeles. After three years with the department, I recognized the need for transparency and accountability in our law enforcement system.</p>
+                        <p>Behind the Badge was founded in 2023 as a platform for honest conversation about the challenges of policing, backed by data, facts, and real stories from the community.</p>
+                        <p>My goal is not to demonize police, but to facilitate constructive dialogue between law enforcement and the communities they serve.</p>
+                    </div>
+                    <div class="panel">
+                        <h3>Mission highlights</h3>
+                        <ul class="detail-list">
+                            <li>Ground reporting anchored in South Los Angeles community experience.</li>
+                            <li>Evidence-first coverage built around documented incidents and public records.</li>
+                            <li>Constructive dialogue focused on reform, accountability, and trust.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="donate" class="card">
+                <div class="section-head">
+                    <p class="eyebrow">Support</p>
+                    <h2>Help keep the reporting independent</h2>
+                </div>
+                <div class="panel">
+                    <p>Back long-form investigations, map updates, archival research, and documentary-style reporting from South LA.</p>
+                    <a class="button button-primary" href="https://www.patreon.com/behindthebadgepress" target="_blank" rel="noreferrer">Patreon: @BehindTheBadgePress</a>
+                </div>
+            </section>
+
+            <footer id="footer" class="footer card">
+                <div class="footer-grid">
+                    <div>
+                        <h3>Navigation</h3>
+                        <a href="#home">Home</a>
+                        <a href="#cases">Investigations</a>
+                        <a href="#map-section">Data & Maps</a>
+                        <a href="#about">About</a>
+                        <a href="#donate">Donate</a>
+                    </div>
+                    <div>
+                        <h3>Contact</h3>
+                        <a href="mailto:contact@behindthebadge.com">contact@behindthebadge.com</a>
+                        <a href="https://x.com/" target="_blank" rel="noreferrer">X / Twitter: @southlacop</a>
+                        <a href="https://www.reddit.com/" target="_blank" rel="noreferrer">Reddit: u/southlacop</a>
+                    </div>
+                </div>
+                <div class="footer-sponsors">
+                        <div class="sponsor-box">
+                            <div class="sponsor-box__intro">
+                                <div>
+                                    <h3>Sponsors &amp; Partners</h3>
+                                <p>Trusted partners supporting the site with legal education, attorney access, tactical training, and fitness programs built around public-service readiness.</p>
+                                </div>
+                                <div class="sponsor-mosaic" aria-hidden="true">
+                                    <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80" alt="Attorney with legal documents">
+                                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80" alt="Professional training materials">
+                                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Fitness coaching session">
+                                </div>
+                            </div>
+                        <div class="sponsor-grid sponsor-grid--large">
+                            <a href="https://law.ucla.edu/executive-education" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80" alt="Legal training classroom"><span><strong>UCLA Law ExecEd</strong><small>Executive legal coursework and policy-focused training.</small></span></a>
+                            <a href="https://www.smartlaw.org/" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=80" alt="Attorneys meeting"><span><strong>LA Attorneys Network</strong><small>Referral access to attorneys across civil-rights and defense matters.</small></span></a>
+                            <a href="https://socafirearmsacademy.com/" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=900&q=80" alt="Firearms training range"><span><strong>SOCA Firearms</strong><small>Range instruction, safety standards, and tactical fundamentals.</small></span></a>
+                            <a href="https://www.effective.fitness/" target="_blank" rel="noreferrer"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80" alt="Fitness workout session"><span><strong>Effective Fitness</strong><small>Strength, endurance, and performance coaching for field readiness.</small></span></a>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-note">&copy; 2023-2026 Behind the Badge. Independent journalism on police accountability.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image">&times;</button>
+        <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">&#8249;</button>
+        <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next image">&#8250;</button>
+        <img id="lightbox-image" src="" alt="">
+        <p id="lightbox-title"></p>
+    </div>
+
+    <div id="promo-popup" class="promo-popup" aria-hidden="true">
+        <div class="promo-popup__card">
+            <button id="promo-close" class="promo-close" type="button" aria-label="Close support message">&times;</button>
+            <p class="eyebrow">Sponsored Services</p>
+            <h3 id="promo-title">LA ATTORNEYS NETWORK</h3>
+            <p id="promo-copy">Referral access to attorneys working across civil rights, defense strategy, and procedural consulting.</p>
+            <div class="promo-actions">
+                <a id="promo-primary" class="button button-primary" href="https://www.smartlaw.org/" target="_blank" rel="noreferrer">View Network</a>
+                <a id="promo-secondary" class="button button-dark" href="https://www.lacba.org/" target="_blank" rel="noreferrer">Open Partner Site</a>
+            </div>
+            <div class="promo-meta">
+                <span id="promo-label" class="pill pill-accent">Legal Services</span>
+                <span class="pill">Sponsored</span>
+            </div>
+            <div class="promo-grid">
+                <a data-promo-index="3" href="https://law.ucla.edu/executive-education" target="_blank" rel="noreferrer">UCLA Law ExecEd</a>
+                <a data-promo-index="0" href="https://www.smartlaw.org/" target="_blank" rel="noreferrer">SmartLaw</a>
+                <a data-promo-index="1" href="https://socafirearmsacademy.com/" target="_blank" rel="noreferrer">SOCA Academy</a>
+                <a data-promo-index="2" href="https://www.effective.fitness/" target="_blank" rel="noreferrer">Effective Fitness</a>
+            </div>
+            <div class="promo-bar">
+                <span id="promo-bar-fill"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
